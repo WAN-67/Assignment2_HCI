@@ -1,0 +1,64 @@
+<resources>
+    <string name="app_name">PawsConnect</string>
+
+    <string name="title_rescue_scanner">Rescue Scanner</string>
+    <string name="title_animal_condition">Scan Result</string>
+    <string name="title_help">Help</string>
+
+    <string name="btn_upload">Upload</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_find">Find Nearby Clinics</string>
+    <string name="btn_sos">Call For Help (SOS)</string>
+    <string name="btn_scan_another">Scan Another Animal</string>
+    <string name="btn_dismiss">OK</string>
+
+    <string name="label_animal_detected">Animal Detected!</string>
+    <string name="prompt_what_to_do">What would you like to do?</string>
+    <string name="cd_torch">Flashlight toggle</string>
+    <string name="torch_prototype_notice">Torch is available during live camera scan.</string>
+
+    <string name="scanner_idle_hint">Take a photo or upload an animal photo from your gallery</string>
+    <string name="analyzing_image">Analyzing animal photo on device…</string>
+
+    <string name="label_animal_classification">Animal Classification</string>
+    <string name="label_species_value">Species: %1$s</string>
+    <string name="label_breed_value">Breed: %1$s</string>
+    <string name="label_condition_value">Condition: %1$s</string>
+    <string name="prediction_disclaimer">On-device model prediction — please verify visually as predictions may be incorrect.</string>
+
+    <string name="condition_prompt">Observed Animal Condition</string>
+    <string name="condition_injured">Injured</string>
+    <string name="condition_healthy">Healthy</string>
+    <string name="condition_unsure">Unsure</string>
+    <string name="condition_selected_state">Selected: %1$s</string>
+    <string name="condition_required_hint">Select one condition above to enable Next.</string>
+
+    <string name="btn_replay_cat">Replay Cat Sound</string>
+    <string name="btn_replay_dog">Replay Dog Sound</string>
+    <string name="btn_replay_generic">Replay Sound</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_playground">Playground</string>
+    <string name="nav_sos">SOS</string>
+    <string name="nav_shop">Shop</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="prototype_scope_title">Prototype Notice</string>
+    <string name="prototype_find_message">Finding nearby shelters is outside the current three-screen prototype.</string>
+    <string name="prototype_sos_message">Emergency SOS and volunteer dispatch are outside the current three-screen prototype.</string>
+    <string name="prototype_tab_message">%1$s is outside the current three-screen prototype.</string>
+
+    <string name="error_image_unreadable">Unable to read that image. Please choose a valid JPG/PNG photo and try again.</string>
+    <string name="error_camera_unavailable">No compatible camera app was found on this device. You can still use Upload.</string>
+    <string name="error_camera_capture_failed">Could not read the captured photo. Please try taking the photo again.</string>
+    <string name="error_inference_failed">Could not classify the image (%1$s). Please try another photo.</string>
+    <string name="error_session_photo_missing">The previous photo could not be restored. Please capture or upload a photo again.</string>
+    <string name="status_cancelled">Selection cancelled. Ready when you are.</string>
+
+    <string name="cd_back_button">Navigate back</string>
+    <string name="cd_camera_capture">Capture animal photo with camera</string>
+    <string name="cd_animal_preview">Selected animal photo preview</string>
+    <string name="cd_scanner_placeholder">Animal scanner viewfinder preview</string>
+    <string name="cd_replay_sound">Play predicted species sound again</string>
+    <string name="cd_condition_selected_badge">Selected</string>
+</resources>

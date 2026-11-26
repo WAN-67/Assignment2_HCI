@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Flashlight body -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8,11 L8,20 C8,21.1 8.9,22 10,22 L14,22 C15.1,22 16,21.1 16,20 L16,11 L18,8 C18.5,7.2 18,6 17,6 L7,6 C6,6 5.5,7.2 6,8 L8,11 Z" />
+    <!-- Flashlight lens rim -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M6,3 L18,3 C18.6,3 19,3.4 19,4 C19,4.6 18.6,5 18,5 L6,5 C5.4,5 5,4.6 5,4 C5,3.4 5.4,3 6,3 Z" />
+    <!-- Light rays emitting on top -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11.2,0.5 L12.8,0.5 L12.8,2 L11.2,2 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5.5,1.2 L6.6,0.1 L7.7,1.2 L6.6,2.3 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M17.4,2.3 L16.3,1.2 L17.4,0.1 L18.5,1.2 Z" />
+</vector>

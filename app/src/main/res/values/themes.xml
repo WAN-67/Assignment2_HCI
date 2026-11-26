@@ -1,0 +1,14 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.Assignment2HCI" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/paws_orange</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSurface">@color/paws_background</item>
+        <item name="colorOnSurface">@color/paws_text_primary</item>
+        <item name="android:windowBackground">@color/paws_background</item>
+        <item name="android:statusBarColor">@color/paws_background</item>
+        <item name="android:navigationBarColor">@color/paws_surface_white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.Assignment2HCI" parent="Base.Theme.Assignment2HCI" />
+</resources>

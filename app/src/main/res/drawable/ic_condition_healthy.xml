@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Cat head with ears -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M11,20 L13,10 L20,15 C22.5,14.3 25.5,14.3 28,15 L35,10 L37,20 C39.5,23 40,28 38.5,32 C36.5,36.5 31,39 24,39 C17,39 11.5,36.5 9.5,32 C8,28 8.5,23 11,20 Z"
+        android:strokeWidth="2.2"
+        android:strokeColor="#1E1E1E"
+        android:strokeLineJoin="round" />
+    <!-- Happy curved eyes -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M15.5,25.5 C16.5,22.8 19.5,22.8 20.5,25.5 M27.5,25.5 C28.5,22.8 31.5,22.8 32.5,25.5"
+        android:strokeWidth="2.1"
+        android:strokeColor="#1E1E1E"
+        android:strokeLineCap="round" />
+    <!-- Cute cat w-mouth -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M20,31 C21.2,33.2 23.2,33.2 24,31 C24.8,33.2 26.8,33.2 28,31"
+        android:strokeWidth="2"
+        android:strokeColor="#1E1E1E"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Whiskers -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M6,26 L12,27.5 M6,30.5 L12,30 M42,26 L36,27.5 M42,30.5 L36,30"
+        android:strokeWidth="1.6"
+        android:strokeColor="#1E1E1E"
+        android:strokeLineCap="round" />
+</vector>

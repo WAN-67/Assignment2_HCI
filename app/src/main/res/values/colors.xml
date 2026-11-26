@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="paws_background">#FFFDF9</color>
+    <color name="paws_surface_white">#FFFFFFFF</color>
+    <color name="paws_card_cream">#FFFBE6</color>
+    <color name="paws_card_cream_border">#EFE4B8</color>
+
+    <color name="paws_orange">#FB8C24</color>
+    <color name="paws_orange_pressed">#DF7613</color>
+    <color name="paws_orange_soft">#FFDAB6</color>
+    <color name="paws_orange_ring">#FBC28E</color>
+    <color name="paws_orange_tint">#FFF2E5</color>
+
+    <color name="paws_red_sos">#FF1F1F</color>
+    <color name="paws_red_sos_pressed">#D91414</color>
+
+    <color name="paws_text_primary">#1E1E1E</color>
+    <color name="paws_text_secondary">#5F5C4E</color>
+    <color name="paws_text_muted">#787366</color>
+    <color name="paws_pill_text">#555555</color>
+
+    <color name="paws_nav_inactive">#9E9E9E</color>
+    <color name="paws_nav_border">#EAE4D8</color>
+
+    <color name="paws_error_bg">#FDECEC</color>
+    <color name="paws_error_border">#F5B8B4</color>
+    <color name="paws_error_text">#A8201A</color>
+</resources>
