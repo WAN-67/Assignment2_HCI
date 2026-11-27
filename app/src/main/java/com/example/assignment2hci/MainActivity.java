@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.example.assignment2hci.media.SampleGallerySeeder;
 import com.example.assignment2hci.ui.AnimalConditionFragment;
 import com.example.assignment2hci.ui.HelpSummaryFragment;
 import com.example.assignment2hci.ui.RescueScannerFragment;
@@ -37,6 +38,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         viewModel = new ViewModelProvider(this).get(RescueViewModel.class);
+        SampleGallerySeeder.seedIfNeeded(getApplicationContext());
 
         if (savedInstanceState == null) {
             getSupportFragmentManager()

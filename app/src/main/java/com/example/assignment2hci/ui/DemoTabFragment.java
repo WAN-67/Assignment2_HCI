@@ -6,7 +6,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -17,7 +16,8 @@ import androidx.fragment.app.FragmentManager;
 import com.example.assignment2hci.R;
 
 /**
- * Reusable frontend demo fragment for bottom navigation tabs (Home, Playground, Shop, Profile).
+ * Displays the static mockup screenshot for each non-functional bottom navigation tab
+ * (Home, Playground, Shop, Profile) with the interactive bottom navigation bar.
  */
 public class DemoTabFragment extends Fragment {
 
@@ -73,8 +73,7 @@ public class DemoTabFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        String activeTab = getTab();
-        highlightActiveTab(view, activeTab);
+        highlightActiveTab(view, getTab());
 
         View navHome = view.findViewById(R.id.nav_home);
         View navPlayground = view.findViewById(R.id.nav_playground);
@@ -96,26 +95,6 @@ public class DemoTabFragment extends Fragment {
         }
         if (navSos != null) {
             navSos.setOnClickListener(v -> returnToScanner());
-        }
-
-        View openScannerBtn = view.findViewById(R.id.btn_home_open_scanner);
-        if (openScannerBtn != null) {
-            openScannerBtn.setOnClickListener(v -> returnToScanner());
-        }
-        View playgroundAction = view.findViewById(R.id.btn_playground_action1);
-        if (playgroundAction != null) {
-            playgroundAction.setOnClickListener(v ->
-                    Toast.makeText(requireContext(), "Sent virtual treat to Lucky!", Toast.LENGTH_SHORT).show());
-        }
-        View shopItem1 = view.findViewById(R.id.btn_shop_item1);
-        if (shopItem1 != null) {
-            shopItem1.setOnClickListener(v ->
-                    Toast.makeText(requireContext(), "Added First-Aid Kit to cart (Demo)", Toast.LENGTH_SHORT).show());
-        }
-        View shopItem2 = view.findViewById(R.id.btn_shop_item2);
-        if (shopItem2 != null) {
-            shopItem2.setOnClickListener(v ->
-                    Toast.makeText(requireContext(), "Added Stray Meal Pack to cart (Demo)", Toast.LENGTH_SHORT).show());
         }
     }
 
