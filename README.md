@@ -93,15 +93,28 @@ app/src/main/
 
 ---
 
-## Setup & Running Locally
+## Setup & Running Locally (Reproducing the Exact Emulator & Gallery)
 
-- **Requirements**: Android Studio (JDK 11+), Android SDK (`compileSdk 36`, `minSdk 24`).
-- **Build & Install**:
-  ```powershell
-  .\gradlew.bat assembleDebug installDebug
-  ```
-- **Run Unit Tests**:
-  ```powershell
-  .\gradlew.bat testDebugUnitTest
-  ```
-- **Sample Test Images**: 38 pet photos are bundled in `app/src/main/assets/sample_gallery/` and automatically seeded into `Pictures/PawsConnect/` on first launch (with `dog_pomeranian_featured.jpg` pinned at the top of the gallery).
+Follow these steps to open and run the exact same environment as the demo:
+
+1. **Install Required Tools**:
+   - **Android Studio** (Meerkat / Narwhal or newer, with bundled **JDK 11+** / JBR).
+   - **Android SDK Components** (in Android Studio → `Settings` → `Languages & Frameworks` → `Android SDK`):
+     - **SDK Platform**: Android **API 36** (`compileSdk 36`, `targetSdk 36`, `minSdk 24`).
+     - **SDK Tools**: Android SDK Build-Tools 36, Android Emulator, Android SDK Platform-Tools.
+2. **Clone & Open Project**:
+   - Clone this repository and open the root folder in Android Studio (`File` → `Open...`).
+   - Wait for **Gradle Sync** to finish (uses Gradle `9.4.1`, AGP `9.2.1`, LiteRT `1.4.0` configured in `gradle/libs.versions.toml`).
+3. **Create / Open the Matching Emulator (`Pixel 4`)**:
+   - Open **Device Manager** (right sidebar or `Tools` → `Device Manager`).
+   - Click **`+` (Create Virtual Device)** → select **Phone** → **`Pixel 4`** → **Next**.
+   - Select the latest **Google Play / Google APIs x86_64** system image (API 35 / 36 / 37) → **Finish**.
+   - Click **▶ (Start)** on `Pixel_4` and wait for the Android home screen to finish booting.
+   - *(Tip: If the emulator screen does not appear, open `View` → `Tool Windows` → `Running Devices` in Android Studio.)*
+4. **Run the App**:
+   - Select **`app`** and **`Pixel_4`** in the top toolbar, then click **Run ▶** (or run `.\gradlew.bat assembleDebug installDebug` in Terminal).
+   - On first launch, `SampleGallerySeeder` automatically copies all **38 pet photos** from `app/src/main/assets/sample_gallery/` into `Pictures/PawsConnect/` on the emulator (with `dog_pomeranian_featured.jpg` pinned at the top), so tapping **Upload** immediately displays the same test gallery.
+5. **Run Unit Tests (Optional)**:
+   ```powershell
+   .\gradlew.bat testDebugUnitTest
+   ```
