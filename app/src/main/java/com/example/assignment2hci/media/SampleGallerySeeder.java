@@ -33,7 +33,7 @@ public final class SampleGallerySeeder {
 
     private static final String TAG = "SampleGallerySeeder";
     private static final String ASSET_DIR = "sample_gallery";
-    private static final String FEATURED_TOP_IMAGE = "00_dog_pomeranian_featured.jpg";
+    private static final String FEATURED_TOP_IMAGE = "dog_pomeranian_featured.jpg";
     private static final String PREFS_NAME = "paws_gallery_seeder";
     private static final String KEY_SEED_VERSION = "seed_version";
     private static final int CURRENT_SEED_VERSION = 2;

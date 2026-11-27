@@ -26,7 +26,8 @@ app/src/main/
 ├── assets/
 │   ├── pawsconnect_breed_model.tflite   # On-device MobileNetV2-based 37-breed model
 │   ├── labels.txt                       # Ordered 37 breed labels (must stay unsorted)
-│   └── breed_species.json               # Maps each raw breed key to "Cat" or "Dog"
+│   ├── breed_species.json               # Maps each raw breed key to "Cat" or "Dog"
+│   └── sample_gallery/                  # 38 bundled test pet photos auto-seeded to gallery
 ├── res/
 │   ├── raw/                             # cat_meow.wav, dog_bark.wav
 │   ├── layout/                          # XML layouts for all screens & demo tabs
@@ -40,6 +41,7 @@ app/src/main/
     │   └── ModelMetadata.java           # Holds validated input/output tensor metadata
     ├── media/
     │   ├── ImageUtils.java              # OOM-safe sampling, EXIF rotation, temp file storage
+    │   ├── SampleGallerySeeder.java     # Auto-seeds 38 sample photos into Pictures/PawsConnect
     │   └── SoundPlayer.java             # MediaPlayer wrapper for species audio + replay
     ├── model/
     │   ├── PredictionResult.java        # Immutable result (breed, species, confidence, detected)
@@ -102,4 +104,4 @@ app/src/main/
   ```powershell
   .\gradlew.bat testDebugUnitTest
   ```
-- **Sample Test Images**: Reference images are stored in `docs/sample_images/` (or push your test photos to `/sdcard/Pictures/` on an emulator to pick them via **Upload**).
+- **Sample Test Images**: 38 pet photos are bundled in `app/src/main/assets/sample_gallery/` and automatically seeded into `Pictures/PawsConnect/` on first launch (with `dog_pomeranian_featured.jpg` pinned at the top of the gallery).
