@@ -60,39 +60,6 @@ app/src/main/
 
 ---
 
-## Important Code Parts
-
-### 1. On-Device Inference & `Not Detected!` Gate (`BreedClassifier.java`)
-- **Input Contract**: The model expects `FLOAT32 [1, 224, 224, 3]` RGB pixels in the **`0..255`** range (rescaling is baked into the model, so pixels are not divided by `255`).
-- **Probability & Threshold**: `computeTopProbability()` checks if outputs are already normalized probabilities (`sum ~ 1.0`) or applies numerically stable softmax if logits. Any prediction below **`0.45f` (45%)** sets `detected = false`, causing the UI to display **`Not Detected!`**.
-
-### 2. Memory-Safe Image Loading & EXIF Rotation (`ImageUtils.java`)
-- Uses `BitmapFactory.Options` (`inJustDecodeBounds` + `inSampleSize`) to decode gallery/camera photos safely without `OutOfMemoryError`.
-- Reads EXIF orientation tags via `ExifInterface` so rotated camera/gallery photos are upright before display and inference.
-
-### 3. Unidirectional State & Background Execution (`RescueViewModel.java`)
-- Inference runs off the main thread via `ExecutorService` while UI updates flow through `LiveData<RescueUiState>`.
-- Navigation events use single-shot `Event<T>` wrappers so screen rotation or back-stack changes do not re-trigger navigation or duplicate sound playback.
-
----
-
-## Steps to Navigate the App
-
-1. **Launch App (`Rescue Scanner`)**:
-   - Tap **Upload** to pick an animal photo from the system Photo Picker, or tap the **Paw Shutter Button** to take a photo with the camera.
-   - Use the **Bottom Navigation Bar** (`Home`, `Playground`, `SOS`, `Shop`, `Profile`) to preview each section's demo screen; tap the center red **SOS** button anytime to return to the scanner.
-2. **Scan Result (`AnimalConditionFragment`)**:
-   - View the image, `Animal Detected!` (or `Not Detected!`), predicted **Species**, and **Breed**.
-   - Tap **Replay Sound** to hear the species sound again (hidden if `Not Detected!`).
-   - Select one condition (**Injured**, **Healthy**, or **Unsure**) to enable **Next**.
-3. **Help (`HelpSummaryFragment`)**:
-   - Review the photo, Species, Breed, and Condition together.
-   - Tap **Find Nearby Clinics** -> opens **Nearby Shelters** (map + clinic list).
-   - Tap **Call For Help (SOS)** -> opens the 4-step **Emergency SOS** flow (`Send SOS` -> `Searching` -> `Volunteer Found` -> `Volunteer Location`).
-   - Tap **Scan Another Animal** to reset state and start a new scan.
-
----
-
 ## Setup & Running Locally (Reproducing the Exact Emulator & Gallery)
 
 Follow these steps to open and run the exact same environment as the demo:
@@ -118,3 +85,36 @@ Follow these steps to open and run the exact same environment as the demo:
    ```powershell
    .\gradlew.bat testDebugUnitTest
    ```
+
+---
+
+## Steps to Navigate the App
+
+1. **Launch App (`Rescue Scanner`)**:
+   - Tap **Upload** to pick an animal photo from the system Photo Picker, or tap the **Paw Shutter Button** to take a photo with the camera.
+   - Use the **Bottom Navigation Bar** (`Home`, `Playground`, `SOS`, `Shop`, `Profile`) to preview each section's demo screen; tap the center red **SOS** button anytime to return to the scanner.
+2. **Scan Result (`AnimalConditionFragment`)**:
+   - View the image, `Animal Detected!` (or `Not Detected!`), predicted **Species**, and **Breed**.
+   - Tap **Replay Sound** to hear the species sound again (hidden if `Not Detected!`).
+   - Select one condition (**Injured**, **Healthy**, or **Unsure**) to enable **Next**.
+3. **Help (`HelpSummaryFragment`)**:
+   - Review the photo, Species, Breed, and Condition together.
+   - Tap **Find Nearby Clinics** -> opens **Nearby Shelters** (map + clinic list).
+   - Tap **Call For Help (SOS)** -> opens the 4-step **Emergency SOS** flow (`Send SOS` -> `Searching` -> `Volunteer Found` -> `Volunteer Location`).
+   - Tap **Scan Another Animal** to reset state and start a new scan.
+
+---
+
+## Important Code Parts
+
+### 1. On-Device Inference & `Not Detected!` Gate (`BreedClassifier.java`)
+- **Input Contract**: The model expects `FLOAT32 [1, 224, 224, 3]` RGB pixels in the **`0..255`** range (rescaling is baked into the model, so pixels are not divided by `255`).
+- **Probability & Threshold**: `computeTopProbability()` checks if outputs are already normalized probabilities (`sum ~ 1.0`) or applies numerically stable softmax if logits. Any prediction below **`0.45f` (45%)** sets `detected = false`, causing the UI to display **`Not Detected!`**.
+
+### 2. Memory-Safe Image Loading & EXIF Rotation (`ImageUtils.java`)
+- Uses `BitmapFactory.Options` (`inJustDecodeBounds` + `inSampleSize`) to decode gallery/camera photos safely without `OutOfMemoryError`.
+- Reads EXIF orientation tags via `ExifInterface` so rotated camera/gallery photos are upright before display and inference.
+
+### 3. Unidirectional State & Background Execution (`RescueViewModel.java`)
+- Inference runs off the main thread via `ExecutorService` while UI updates flow through `LiveData<RescueUiState>`.
+- Navigation events use single-shot `Event<T>` wrappers so screen rotation or back-stack changes do not re-trigger navigation or duplicate sound playback.
